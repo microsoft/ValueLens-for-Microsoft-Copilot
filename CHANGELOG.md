@@ -18,6 +18,18 @@ Deployment instructions do **not** live here. They live in the READMEs:
 
 ---
 
+## Unreleased — AI model shows the logged name
+
+**Why.** AI model grouped names into families such as "Claude (Anthropic)" or "GPT-5 (Next Gen)",
+which hid the model actually used. It now shows the name as logged, for example `gpt-5-chat` or
+`claude-sonnet-4-5`, in every route: the Fabric notebook, the Azure job, the shared CSV processor
+and the app.
+
+- No model logged still gives "Embedded App (no model logged)".
+- Model Fit: `claude-opus-*` names now tier as Frontier, not Workhorse. The app's tier check now
+  ignores case, so raw names keep their tier.
+- Existing installs pick this up on the next processor run.
+
 ## Unreleased — Azure AI tables keep older rows
 
 **Why.** The Fabric notebook `Ingest_Azure_AI`, the Azure route's `azure_ai` job and the Local CSV

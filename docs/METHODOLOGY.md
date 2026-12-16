@@ -355,7 +355,7 @@ the behaviour.
 | **Value outcome** | Set per behaviour by the processor, for example Time Saved (Email) or Search Time Saved |
 | **Expertise role** | The specialist a behaviour stands in for, for example Data Querying → Data Analyst |
 | **Grounding source** | Web (a Bing or web plugin), Internal (resources or context), Mixed, or Ungrounded |
-| **AI model** | The logged model name, bucketed into GPT-4, GPT-4.1, GPT-5, o-series, Claude, Gemini, LLaMA and Phi. No model logged gives "Embedded App (no model logged)" |
+| **AI model** | The model name as logged, for example `gpt-5-chat` or `claude-sonnet-4-5`. No model logged gives "Embedded App (no model logged)" |
 | **Workflow action** | For workflow rows, the verb: sending, creating, invoking, updating, reading or deleting |
 | **Plausible behaviour** | For unlicensed users, behaviours that need licensed Copilot are relabelled "Free Chat Workaround (pasting …)": the content was pasted into free Copilot Chat |
 
@@ -834,7 +834,7 @@ and isn't documented here yet.
 | Logged model | Cost tier |
 |---|---|
 | Opus, GPT-6 | Frontier (premium cost) |
-| Sonnet, other Claude, GPT-5, GPT-4 | Workhorse (mid cost) |
+| Sonnet, other Claude, GPT-5, GPT-4 (incl. `DEEP_LEO`) | Workhorse (mid cost) |
 | None logged | Not attributed |
 
 A session takes the most premium tier it used. Sessions with a Cowork Fit grade and a known tier
