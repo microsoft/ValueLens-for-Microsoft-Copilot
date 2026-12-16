@@ -28,7 +28,8 @@ and the app.
 - No model logged still gives "Embedded App (no model logged)".
 - Model Fit: `claude-opus-*` names now tier as Frontier, not Workhorse. The app's tier check now
   ignores case, so raw names keep their tier.
-- Existing installs pick this up on the next processor run.
+- Existing installs pick this up on the next processor run. The Fabric notebook's logic version is
+  now 3, so it rebuilds history.
 
 ## Unreleased — Azure AI tables keep older rows
 
