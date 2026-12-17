@@ -535,21 +535,11 @@ def _enrich(f: Frame, ag_src):
 
     f.with_col("Is_Sensitive", or_(notblank("SensitivityLabelId"), notblank("AccessedResource_SensitivityLabelId")))
 
-    mdl = E(f"upper({coalesce(s_(col('ModelTransparencyDetails_ModelName')), '')})")
+    raw_mdl = E(coalesce(s_(col('ModelTransparencyDetails_ModelName')), ''))
+    mdl = E(f"upper({raw_mdl})")
     f.with_col("AI_Model", chain([
         (or_(eq(mdl, ""), eq(mdl, "NULL")), "Embedded App (no model logged)"),
-        (contains(mdl, "DEEP_LEO"), "GPT-4 (Standard)"),
-        (contains(mdl, "REASONING"), "Reasoning Model (o1/o3)"),
-        (contains(mdl, "OFFENSIVE"), "Safety Filter (blocked)"),
-        (or_(contains(mdl, "GPT-41"), contains(mdl, "GPT-4.1")), "GPT-4.1 (Next Gen)"),
-        (or_(contains(mdl, "O3-MINI"), contains(mdl, "O3MINI")), "o3-mini (Reasoning)"),
-        (or_(contains(mdl, "O3"), contains(mdl, "O1")), "Reasoning Model (o-series)"),
-        (or_(contains(mdl, "GPT-5"), contains(mdl, "GPT5")), "GPT-5 (Next Gen)"),
-        (contains(mdl, "CLAUDE"), "Claude (Anthropic)"),
-        (contains(mdl, "GEMINI"), "Gemini (Google)"),
-        (or_(contains(mdl, "LLAMA"), contains(mdl, "META")), "LLaMA (Meta)"),
-        (contains(mdl, "PHI"), "Phi (Microsoft Small Model)"),
-    ], mdl))
+    ], raw_mdl))
 
     # Behavior_Category
     docs, ppts = ["docx", "doc", "rtf"], ["pptx", "ppt", "potx"]

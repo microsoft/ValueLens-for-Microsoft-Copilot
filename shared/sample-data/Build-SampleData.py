@@ -1535,7 +1535,7 @@ def model_tier(ai_model):
         return "Not attributed"
     if "OPUS" in m or "GPT-6" in m:
         return "Frontier"
-    if any(k in m for k in ("SONNET", "CLAUDE", "GPT-5", "GPT-4")):
+    if any(k in m for k in ("SONNET", "CLAUDE", "GPT-5", "GPT-4", "DEEP_LEO")):
         return "Workhorse"
     return "Unclassified"
 

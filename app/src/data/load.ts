@@ -257,9 +257,10 @@ function buildArtifact(blob: string): boolean {
 }
 
 function tierSort(model: string): number {
-  if (!model || model.includes('no model logged')) return 8
-  if (model.includes('OPUS') || model.includes('GPT-6')) return 0
-  if (model.includes('SONNET') || model.includes('Claude') || model.includes('GPT-5') || model.includes('GPT-4')) return 1
+  const m = model.toLowerCase()
+  if (!m || m.includes('no model logged')) return 8
+  if (['opus', 'gpt-6', 'astra'].some((k) => m.includes(k))) return 0
+  if (['sonnet', 'claude', 'gpt-5', 'gpt-4', 'deep_leo'].some((k) => m.includes(k))) return 1
   return 9
 }
 const tierName = (s: number) => (s === 0 ? FRONTIER : s === 1 ? WORKHORSE : s === 8 ? NOT_ATTRIBUTED : 'Unclassified')
