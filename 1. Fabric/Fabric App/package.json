@@ -48,7 +48,7 @@
     "@eslint/js": "^10.0.1",
     "@microsoft/fabric-app-data-cli": "3.0.0",
     "@microsoft/fabric-app-data-cli-proxy": "2.0.0",
-    "@microsoft/rayfin-cli": "1.35.1",
+    "@microsoft/rayfin-cli": "1.36.2",
     "@microsoft/rayfin-mcp": "1.35.1",
     "@playwright/cli": "^0.1.21",
     "@testing-library/jest-dom": "^7.0.1",
